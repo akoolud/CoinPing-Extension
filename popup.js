@@ -24,6 +24,9 @@ async function load() {
   ]);
 
   const lastCheck = saved.lastCheck;
+
+  console.log("lastCheck", lastCheck);
+
   const selected = saved.coins || DEFAULT_COINS;
   const alerts = saved.alerts || [];
 
@@ -95,6 +98,10 @@ async function load() {
         })
       : "---"
   } `;
+
+  $("forceupdate").onclick = () => {
+    chrome.runtime.sendMessage({ type: "FORCE_UPDATE", data: null });
+  };
 
   let activeCoin = null;
 
@@ -201,3 +208,9 @@ async function load() {
 }
 
 load();
+
+chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
+  if (message.type === "RERENDER") {
+    load();
+  }
+});

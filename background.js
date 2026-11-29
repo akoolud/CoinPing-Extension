@@ -11,8 +11,6 @@ async function checkAlerts() {
 
   if (!coins.length) return;
 
-  console.log("checkAlerts coins", coins);
-
   const url =
     "https://api.coingecko.com/api/v3/simple/price?ids=" +
     coins.join(",") +
@@ -20,7 +18,7 @@ async function checkAlerts() {
 
   const data = await fetch(url)
     .then((r) => r.json())
-    .catch((err) => console.log("checkAlerts err", err));
+    .catch((err) => console.log("checkAlerts api error", err));
 
   console.log("checkAlerts data", data);
   let dingCounter = 0;
@@ -65,12 +63,24 @@ async function checkAlerts() {
     }
     dingCounter += 1;
   }
+  const lastCheck = Date.now();
+  console.log("BG lastCheck", lastCheck);
 
-  await chrome.storage.local.set({ alerts, lastCheck: Date.now() });
+  await chrome.storage.local.set({ alerts, lastCheck });
+
+  chrome.runtime.sendMessage({ type: "RERENDER" }, () => {
+    void chrome.runtime.lastError;
+  });
 }
 
 chrome.alarms.onAlarm.addListener((alarm) => {
   if (alarm.name === "prices") checkAlerts();
+});
+chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
+  if (message.type === "FORCE_UPDATE") {
+    checkAlerts();
+  }
+  return true; // keep channel open for async (optional here)
 });
 checkAlerts();
 

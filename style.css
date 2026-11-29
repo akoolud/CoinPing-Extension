@@ -3,7 +3,7 @@
 }
 
 body {
-  width: 320px;
+  width: 360px;
   padding: 18px;
   margin: 0;
   background: #101114;
@@ -20,8 +20,10 @@ header,
 }
 
 header h2 {
-  margin: 0 0 18px;
+  margin: 0 !important;
   letter-spacing: -1px;
+  text-align: left;
+  flex: 1;
 }
 
 header span {
@@ -45,8 +47,30 @@ header span {
 #live {
   overflow: hidden;
   white-space: nowrap;
-  width: 50px;
-  margin-left: 0 8px;
+  width: 40px;
+  margin-left: 8px;
+  margin-right: -18px;
+  margin-top: -18px;
+}
+
+#lastupdate {
+  font-size: 8px;
+  color: #bfc1c9;
+  margin: 0 12px;
+  width: 100%;
+  text-align: center;
+}
+#forceupdate {
+  cursor: pointer;
+  border: none;
+  outline: none;
+  background-color: crimson;
+  color: #bfc1c9;
+  font-size: 8px;
+  padding: 2px 8px;
+  width: 100%;
+  border-radius: 3px;
+  font-weight: 700;
 }
 .coin {
   padding: 13px 0;
@@ -87,12 +111,6 @@ header span {
   text-align: center;
 }
 
-#lastupdate {
-  font-size: 10px;
-  color: #bfc1c9;
-  margin: 0 12px;
-  width: 100%;
-}
 .coin .coin-name {
   font-size: 14px;
   font-weight: 700;
