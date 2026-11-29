@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <link
+      rel="stylesheet"
+      href="style.css"
+    />
+  </head>
+  <body>
+    <header>
+      <h2>coinping</h2>
+      <span id="lastupdate"></span>
+      <span id="live">● LIVE</span>
+    </header>
+
+    <div id="coins">Loading...</div>
+
+    <!-- 
+    <h3>WATCHLIST · MAX 5</h3>
+    <div id="coin-picker"></div> -->
+
+    <div
+      id="coin-modal"
+      class="modal hidden"
+    >
+      <div class="modal-content">
+        <div class="flex w-full">
+          <h3 id="modal-title">Set price range</h3>
+          <button
+            id="modal-close"
+            class="cursor-pointer"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              width="24"
+              height="24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <line
+                x1="18"
+                y1="6"
+                x2="6"
+                y2="18"
+              />
+              <line
+                x1="6"
+                y1="6"
+                x2="18"
+                y2="18"
+              />
+            </svg>
+          </button>
+        </div>
+
+        <label>Low price ($)</label>
+        <div
+          class="flex w-full"
+          id="input-wrapper"
+        >
+          <input
+            class="range-input"
+            id="modal-low"
+            type="number"
+            placeholder="Low price"
+          />
+          <button
+            class="price-range-btn"
+            id="rangedown-0"
+          >
+            0%
+          </button>
+          <button
+            class="price-range-btn red"
+            id="rangedown-5"
+          >
+            -5%
+          </button>
+          <button
+            class="price-range-btn red"
+            id="rangedown-10"
+          >
+            -10%
+          </button>
+        </div>
+        <label>High price ($)</label>
+        <div class="flex w-full">
+          <input
+            class="range-input"
+            id="modal-high"
+            type="number"
+            placeholder="High price"
+          />
+          <button
+            class="price-range-btn"
+            id="rangeup-0"
+          >
+            0%
+          </button>
+          <button
+            class="price-range-btn green"
+            i
+            id="rangeup-5"
+          >
+            +5%
+          </button>
+          <button
+            class="price-range-btn green"
+            id="rangeup-10"
+          >
+            +10%
+          </button>
+        </div>
+
+        <button id="save-alert">Save alerts</button>
+        <button id="close-alert">Close</button>
+      </div>
+    </div>
+    <script src="popup.js"></script>
+  </body>
+</html>

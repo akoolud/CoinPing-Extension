@@ -1,0 +1,212 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  width: 320px;
+  padding: 18px;
+  margin: 0;
+  background: #101114;
+  color: #f5f5f5;
+  font: 14px system-ui;
+}
+
+header,
+.coin,
+.alert {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+header h2 {
+  margin: 0 0 18px;
+  letter-spacing: -1px;
+}
+
+header span {
+  color: #76e2a5;
+  font-size: 10px;
+}
+.cursor-pointer {
+  cursor: pointer;
+}
+.flex {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+}
+.flex.flex-col {
+  flex-direction: column;
+}
+.w-full {
+  width: 100%;
+}
+#live {
+  overflow: hidden;
+  white-space: nowrap;
+  width: 50px;
+  margin-left: 0 8px;
+}
+.coin {
+  padding: 13px 0;
+  border-bottom: 1px solid #25262b;
+}
+.coin:hover {
+  border-bottom: 1px solid teal;
+}
+.coin:hover .coin-name {
+  color: teal;
+}
+
+.coin .coin-wrapper {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  flex-direction: column;
+  color: #bfc1c9;
+  flex: 1;
+  margin: 0 4px;
+}
+.coin .range-wrapper {
+  width: 100%;
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  color: crimson;
+  font-size: 10px;
+  gap: 8px;
+}
+.coin .range-wrapper span:nth-child(1) {
+  color: teal;
+}
+
+.coin strong {
+  width: 100%;
+  font-size: 16px;
+  text-align: center;
+}
+
+#lastupdate {
+  font-size: 10px;
+  color: #bfc1c9;
+  margin: 0 12px;
+  width: 100%;
+}
+.coin .coin-name {
+  font-size: 14px;
+  font-weight: 700;
+  color: #e6e7eb;
+  width: 100%;
+}
+
+form {
+  display: grid;
+  gap: 8px;
+  margin: 18px 0;
+}
+
+input,
+select,
+button {
+  border: 1px solid #303138;
+  border-radius: 9px;
+  padding: 10px;
+  background: #1b1c21;
+  color: white;
+}
+
+form button {
+  background: #c6ff6b;
+  color: #111;
+  border: 0;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+h3 {
+  color: #999aa3;
+  font-size: 12px;
+}
+
+.alert {
+  padding: 8px 0;
+}
+
+.alert button {
+  border: 0;
+  cursor: pointer;
+  padding: 4px 9px;
+}
+
+.modal {
+  position: fixed;
+  inset: 0;
+  background: #000a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+  max-height: 100vh;
+  min-height: 100vh;
+  overflow-y: auto;
+  top: 0;
+}
+
+#modal-title {
+  text-align: center;
+  flex: 1;
+}
+.modal.hidden {
+  display: none;
+}
+
+.modal-content {
+  background: #1b1c21;
+  padding: 20px;
+  border-radius: 5px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.modal-content label {
+  font-size: 11px;
+  color: #aaa;
+}
+
+#modal-close {
+  margin-left: 0 1rem;
+}
+
+#save-alert {
+  background: #c6ff6b;
+  color: #111;
+}
+
+#close-alert {
+  color: #999aa3;
+  border: none;
+  cursor: pointer;
+  width: 100%;
+}
+
+.price-range-btn {
+  font-size: 10px;
+  padding: 10px;
+  margin: 2px;
+  border: 1px solid #888;
+  cursor: pointer;
+  color: #999aa3;
+  border-radius: 5px;
+}
+
+.price-range-btn.green {
+  border-color: seagreen;
+  color: seagreen;
+}
+.price-range-btn.red {
+  border-color: crimson;
+  color: crimson;
+}
