@@ -22,10 +22,8 @@ async function load() {
     "alerts",
     "lastCheck",
   ]);
-
+  if (!saved.coins) await chrome.storage.local.set({ coins: DEFAULT_COINS });
   const lastCheck = saved.lastCheck;
-
-  console.log("lastCheck", lastCheck);
 
   const selected = saved.coins || DEFAULT_COINS;
   const alerts = saved.alerts || [];
@@ -57,7 +55,7 @@ async function load() {
   //       if (input.checked) coins.push(input.value);
   //       else coins = coins.filter((c) => c !== input.value);
 
-  //       await chrome.storage.local.set({ coins });
+  //
   //       load();
   //     };
   //   });
@@ -204,6 +202,11 @@ async function load() {
   $("close-alert").onclick = () => {
     $("coin-modal").classList.add("hidden");
     load();
+  };
+
+  $("openPage").onclick = () => {
+    const url = chrome.runtime.getURL("popup.html");
+    chrome.tabs.create({ url });
   };
 }
 

@@ -9,6 +9,7 @@ async function checkAlerts() {
     "alerts",
   ]);
 
+  console.log("checkAlerts", coins.lengths);
   if (!coins.length) return;
 
   const url =
@@ -77,10 +78,13 @@ chrome.alarms.onAlarm.addListener((alarm) => {
   if (alarm.name === "prices") checkAlerts();
 });
 chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
+  console.log("FORCE_UPDATE", message);
+
   if (message.type === "FORCE_UPDATE") {
+    console.log("checkAlerts");
+
     checkAlerts();
   }
-  return true; // keep channel open for async (optional here)
 });
 checkAlerts();
 
